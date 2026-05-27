@@ -1,0 +1,48 @@
+{
+  "skill_name": "sdd",
+  "evals": [
+    {
+      "id": 1,
+      "name": "feedback-api",
+      "prompt": "example-vibe-project의 IDEAS.md #3 작업을 진행해줘. POST /api/feedback 엔드포인트를 완성해야 해. body 검증(conceptSlug는 존재하는 concept, rating은 1~5 정수, comment는 선택이고 200자 이하), 인메모리 또는 .feedback.json 저장, 성공 시 { id, savedAt } / 실패 시 AppError 형식 400, 그리고 성공·실패 케이스 테스트 1개씩 추가까지. 진입점은 app/api/feedback/route.ts이고 lib/feedback-store.ts를 새로 만들어야 해.",
+      "expected_output": "spec.md 파일이 작업 디렉토리 루트에 생성되고 모든 9개 섹션이 채워져 있다. 인수 기준은 IDEAS.md #3의 성공 기준(검증 실패 시 400 + AppError, 성공 시 { id, savedAt }, 테스트 추가)을 포함한다. 사용자에게 명시적 합의를 요청했다. 구현이 인수 기준을 충족하고, 검증 로그(섹션 9)가 각 인수 기준에 대해 ✅/❌ 와 증거로 채워져 있다.",
+      "files": [],
+      "expectations": [
+        "spec.md 파일이 출력 디렉토리에 존재한다",
+        "spec.md에 9개 섹션(목표/비목표/사용자시나리오/인수기준/엣지케이스/영향파일/테스트계획/구현단계/검증로그)이 모두 채워져 있다",
+        "spec.md의 인수 기준이 'rating 1~5 검증', 'comment 200자 제한', '성공 응답 형식 { id, savedAt }', '실패 시 AppError 형식 400' 중 최소 3가지를 검증 가능한 형태로 포함한다",
+        "사용자에게 합의/확인을 요청하는 메시지를 명시적으로 보냈다 (transcript에 확인 요청 문장이 있음)",
+        "diff.patch에 app/api/feedback/route.ts와 새 lib/feedback-store.ts 변경이 모두 포함되어 있다",
+        "spec.md 섹션 9 검증 로그가 비어 있지 않고 인수 기준별 ✅ 또는 ❌가 기록되어 있다"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tracking-id",
+      "prompt": "example-vibe-project의 IDEAS.md #5 작업을 진행해줘. GET /api/concepts/[slug]의 404 같은 에러 응답에 trackingId(UUID)를 포함시키고, 같은 trackingId가 서버 로그에도 기록되게 해서 grep으로 추적 가능하게. 영향 파일은 app/api/concepts/[slug]/route.ts, lib/errors.ts, lib/logger.ts.",
+      "expected_output": "spec.md가 생성되고 인수 기준이 IDEAS.md #5의 성공 기준(잘못된 slug 호출 시 응답의 trackingId가 콘솔 로그에도 동일하게 나타남)을 검증 가능한 형태로 담는다. 구현 후 검증 로그가 채워져 있다.",
+      "files": [],
+      "expectations": [
+        "spec.md 파일이 출력 디렉토리에 존재한다",
+        "spec.md의 인수 기준에 'trackingId가 UUID 형식', '응답과 로그의 trackingId가 일치' 또는 동등한 검증 가능한 명제가 포함되어 있다",
+        "사용자에게 합의/확인을 요청하는 메시지를 명시적으로 보냈다",
+        "diff.patch가 app/api/concepts/[slug]/route.ts 변경을 포함한다",
+        "spec.md 섹션 9 검증 로그가 비어 있지 않고 인수 기준별 ✅ 또는 ❌가 기록되어 있다"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "theme-toggle",
+      "prompt": "example-vibe-project의 IDEAS.md #2 작업을 진행해줘. /memory-hierarchy 페이지에 다크/라이트 테마 토글을 추가하고 선택이 새로고침 후에도 유지되게 해줘 (localStorage). 신규 components/ThemeToggle.tsx, app/layout.tsx와 app/memory-hierarchy/page.tsx 수정.",
+      "expected_output": "spec.md가 생성되고, 인수 기준이 '토글 후 새로고침해도 선택 유지'와 키보드 접근성을 포함하며 검증 가능한 형태다. 구현 후 검증 로그가 수동 확인 결과(스크린샷이 어렵다면 설명)로 채워져 있다.",
+      "files": [],
+      "expectations": [
+        "spec.md 파일이 출력 디렉토리에 존재한다",
+        "spec.md의 인수 기준에 '새로고침 후 선택 유지' 또는 동등한 검증 가능한 명제가 포함되어 있다",
+        "사용자에게 합의/확인을 요청하는 메시지를 명시적으로 보냈다",
+        "diff.patch가 components/ThemeToggle.tsx (신규)와 app/memory-hierarchy/page.tsx 변경을 포함한다",
+        "spec.md 섹션 9 검증 로그가 비어 있지 않다"
+      ]
+    }
+  ]
+}
